@@ -20,14 +20,15 @@ export default function MatrixBackground() {
 
         const characters = "010101010101";
 
-        // Adjust canvas dimensions for each screen size
         const resizeCanvas = () => {
-            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            const pixelRatio = Math.min(
+                window.devicePixelRatio || 1,
+                2
+            );
 
             width = window.innerWidth;
             height = window.innerHeight;
 
-            // Smaller digits on mobile screens
             fontSize = width < 640 ? 12 : 16;
 
             canvas.width = Math.floor(width * pixelRatio);
@@ -36,7 +37,9 @@ export default function MatrixBackground() {
             canvas.style.width = `${width}px`;
             canvas.style.height = `${height}px`;
 
-            ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            ctx.setTransform(
+                pixelRatio, 0, 0, pixelRatio, 0, 0
+            );
 
             const columns = Math.ceil(width / fontSize);
 
@@ -46,17 +49,22 @@ export default function MatrixBackground() {
             );
         };
 
-        // Draw Matrix animation
         const draw = () => {
-            ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            // Fade old Matrix characters without painting black
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.fillStyle = "rgba(0, 0, 0, 0.12)";
             ctx.fillRect(0, 0, width, height);
 
+            // Draw new Matrix characters
+            ctx.globalCompositeOperation = "source-over";
             ctx.fillStyle = "#00ff66";
             ctx.font = `${fontSize}px monospace`;
 
             for (let i = 0; i < drops.length; i++) {
                 const character =
-                    characters[Math.floor(Math.random() * characters.length)];
+                    characters[
+                    Math.floor(Math.random() * characters.length)
+                    ];
 
                 const x = i * fontSize;
                 const y = drops[i] * fontSize;
@@ -86,7 +94,7 @@ export default function MatrixBackground() {
     return (
         <canvas
             ref={canvasRef}
-            className="fixed inset-0 h-full w-full pointer-events-none"
+            className="fixed inset-0 z-[2] h-full w-full pointer-events-none"
         />
     );
 }

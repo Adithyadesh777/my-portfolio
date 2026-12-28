@@ -1,11 +1,50 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function LoadingScreen() {
     const [progress, setProgress] = useState(0);
+    const audioRef = useRef<HTMLAudioElement>(null);
+    const unlockedRef = useRef(false);
 
+    // Attempt automatic playback and unlock on first interaction
+    useEffect(() => {
+        const audio = audioRef.current;
+        if (!audio) return;
+
+        audio.volume = 0.35;
+        audio.loop = true;
+
+        const tryPlay = async () => {
+            if (unlockedRef.current) return;
+
+            try {
+                await audio.play();
+                unlockedRef.current = true;
+            } catch {
+                // Browser may require user interaction
+            }
+        };
+
+        void tryPlay();
+
+        const unlockAudio = () => {
+            void tryPlay();
+        };
+
+        window.addEventListener("pointerdown", unlockAudio);
+        window.addEventListener("keydown", unlockAudio);
+
+        return () => {
+            window.removeEventListener("pointerdown", unlockAudio);
+            window.removeEventListener("keydown", unlockAudio);
+            audio.pause();
+            audio.currentTime = 0;
+        };
+    }, []);
+
+    // Loading progress
     useEffect(() => {
         const interval = window.setInterval(() => {
             setProgress((previous) => {
@@ -14,79 +53,105 @@ export default function LoadingScreen() {
                     return 100;
                 }
 
-                return Math.min(previous + 1, 100);
+                return previous + 1;
             });
         }, 25);
 
         return () => window.clearInterval(interval);
     }, []);
 
+    // Stop sound when loading completes
+    useEffect(() => {
+        if (progress === 100 && audioRef.current) {
+            audioRef.current.pause();
+            audioRef.current.currentTime = 0;
+        }
+    }, [progress]);
+
     return (
-        <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-8 text-center">
+        <div className="fixed inset-0 z-10 overflow-hidden text-green-400">
 
-            {/* Glass Loading Panel */}
-            <div className="w-full max-w-md rounded-2xl border border-green-500/20 bg-[#080D0B]/95 p-8 shadow-[0_0_60px_rgba(0,255,100,0.08)] backdrop-blur-md sm:p-12">
+            {/* Loading soundtrack */}
+            <audio
+                ref={audioRef}
+                src="/sounds/loading-sound.mp3"
+                preload="auto"
+                loop
+            />
 
-                {/* Cyber Lock */}
-                <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-2xl border border-green-500/40 bg-green-500/10 shadow-[0_0_35px_rgba(0,255,100,0.15)] sm:h-28 sm:w-28">
+            {/* Outer futuristic frame */}
+            <div className="absolute inset-3 border border-green-500/40 sm:inset-6">
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="#00ff66"
-                        strokeWidth="1.5"
-                        className="h-12 w-12 sm:h-14 sm:w-14"
-                    >
-                        <rect x="4" y="10" width="16" height="11" rx="2" />
-                        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                        <circle cx="12" cy="15" r="1" />
-                    </svg>
-
-                </div>
-
-                {/* Loading Heading */}
-                <h1 className="text-xl font-bold tracking-[0.2em] text-white sm:text-2xl">
-                    SYSTEM INITIALIZING
-                </h1>
-
-                <p className="mt-3 text-xs tracking-[0.15em] text-gray-400 sm:text-sm">
-                    ESTABLISHING SECURE CONNECTION...
-                </p>
-
-                {/* Progress Section */}
-                <div className="mt-10 w-full">
-
-                    <div className="mb-3 flex justify-between font-mono text-sm">
-                        <span className="text-gray-400">LOADING</span>
-                        <span className="text-green-400">{progress}%</span>
-                    </div>
-
-                    {/* Progress Bar Background */}
-                    <div className="h-1.5 overflow-hidden rounded-full bg-gray-800">
-
-                        {/* Progress Bar Fill */}
-                        <div
-                            className="h-full rounded-full bg-green-400 shadow-[0_0_15px_#00ff66] transition-all duration-200"
-                            style={{ width: `${progress}%` }}
-                        />
-
-                    </div>
-
-                </div>
-
-                {/* System Status */}
-                <div className="mt-8 flex items-center justify-center gap-2">
-
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
-
-                    <p className="font-mono text-[10px] tracking-[0.15em] text-green-500">
-                        ENCRYPTION PROTOCOL ACTIVE
-                    </p>
-
-                </div>
+                <div className="absolute left-0 top-0 h-5 w-10 border-l-2 border-t-2 border-green-400" />
+                <div className="absolute right-0 top-0 h-5 w-10 border-r-2 border-t-2 border-green-400" />
+                <div className="absolute bottom-0 left-0 h-5 w-10 border-b-2 border-l-2 border-green-400" />
+                <div className="absolute bottom-0 right-0 h-5 w-10 border-b-2 border-r-2 border-green-400" />
 
             </div>
 
+            {/* Top left terminal */}
+            <div className="absolute left-8 top-8 font-mono text-[9px] leading-5 sm:left-12 sm:top-12 sm:text-xs">
+                <p className="text-green-300">&gt; Initializing secure environment...</p>
+                <p>&gt; Loading assets...</p>
+                <p>&gt; Establishing connection...</p>
+                <p className="text-green-300">&gt; System ready.</p>
+            </div>
+
+            {/* Top right system status */}
+            <div className="absolute right-8 top-8 flex items-center gap-2 rounded-md border border-green-500/50 bg-black/70 px-3 py-2 font-mono text-[9px] sm:right-12 sm:top-12 sm:text-xs">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-green-400 shadow-[0_0_10px_#00ff66]" />
+                SYSTEM ONLINE
+            </div>
+
+            {/* Main center interface */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-5">
+
+                {/* Circular lock HUD */}
+                <div className="relative mb-5 flex h-36 w-36 items-center justify-center sm:h-48 sm:w-48">
+
+                    <div className="absolute inset-0 rounded-full border border-green-500/30" />
+                    <div className="absolute inset-3 rounded-full border border-green-400/50" />
+
+                    <div className="absolute inset-6 animate-spin rounded-full border-2 border-transparent border-t-green-400 border-r-green-400/50" />
+
+                    <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-green-400 bg-green-400/10 shadow-[0_0_30px_rgba(0,255,100,0.35)] sm:h-20 sm:w-20">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#45ff9a"
+                            strokeWidth="1.8"
+                            className="h-9 w-9 sm:h-11 sm:w-11"
+                        >
+                            <rect x="4" y="10" width="16" height="11" rx="2" />
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                            <circle cx="12" cy="15" r="1" fill="#45ff9a" />
+                        </svg>
+
+                    </div>
+                </div>
+
+                {/* Loading title */}
+                <h1 className="font-mono text-xl font-bold tracking-[0.25em] text-green-300 sm:text-3xl">
+                    LOADING...
+                </h1>
+
+                {/* Progress bar */}
+                <div className="mt-4 flex w-full max-w-xs items-center gap-3 sm:max-w-sm">
+
+                    <div className="h-2 flex-1 overflow-hidden rounded-full border border-green-400 bg-black/80 p-[2px]">
+                        <div
+                            className="h-full rounded-full bg-green-400 shadow-[0_0_12px_#00ff66] transition-all duration-200"
+                            style={{ width: `${progress}%` }}
+                        />
+                    </div>
+
+                    <span className="min-w-9 font-mono text-xs text-green-300">
+                        {progress}%
+                    </span>
+
+                </div>
+            </div>
         </div>
     );
 }
