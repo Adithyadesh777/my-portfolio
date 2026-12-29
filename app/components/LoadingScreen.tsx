@@ -3,12 +3,18 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function LoadingScreen() {
+interface LoadingScreenProps {
+    onComplete: () => void;
+}
+
+export default function LoadingScreen({
+    onComplete,
+}: LoadingScreenProps) {
     const [progress, setProgress] = useState(0);
     const audioRef = useRef<HTMLAudioElement>(null);
     const unlockedRef = useRef(false);
 
-    // Attempt automatic playback and unlock on first interaction
+    // Loading soundtrack
     useEffect(() => {
         const audio = audioRef.current;
         if (!audio) return;
@@ -23,7 +29,7 @@ export default function LoadingScreen() {
                 await audio.play();
                 unlockedRef.current = true;
             } catch {
-                // Browser may require user interaction
+                // Autoplay may be blocked by the browser.
             }
         };
 
@@ -60,7 +66,7 @@ export default function LoadingScreen() {
         return () => window.clearInterval(interval);
     }, []);
 
-    // Stop sound when loading completes
+    // Stop soundtrack when loading finishes
     useEffect(() => {
         if (progress === 100 && audioRef.current) {
             audioRef.current.pause();
@@ -68,13 +74,20 @@ export default function LoadingScreen() {
         }
     }, [progress]);
 
+    // Move to Access Granted screen
+    useEffect(() => {
+        if (progress === 100) {
+            onComplete();
+        }
+    }, [progress, onComplete]);
+
     return (
         <div className="fixed inset-0 z-10 overflow-hidden text-green-400">
 
             {/* Loading soundtrack */}
             <audio
                 ref={audioRef}
-                src="/sounds/loading-sound.mp3"
+                src="/sound/loading-sound.mp3"
                 preload="auto"
                 loop
             />
@@ -82,6 +95,7 @@ export default function LoadingScreen() {
             {/* Outer futuristic frame */}
             <div className="absolute inset-3 border border-green-500/40 sm:inset-6">
 
+                {/* Corner details */}
                 <div className="absolute left-0 top-0 h-5 w-10 border-l-2 border-t-2 border-green-400" />
                 <div className="absolute right-0 top-0 h-5 w-10 border-r-2 border-t-2 border-green-400" />
                 <div className="absolute bottom-0 left-0 h-5 w-10 border-b-2 border-l-2 border-green-400" />
@@ -91,10 +105,14 @@ export default function LoadingScreen() {
 
             {/* Top left terminal */}
             <div className="absolute left-8 top-8 font-mono text-[9px] leading-5 sm:left-12 sm:top-12 sm:text-xs">
-                <p className="text-green-300">&gt; Initializing secure environment...</p>
+                <p className="text-green-300">
+                    &gt; Initializing secure environment...
+                </p>
                 <p>&gt; Loading assets...</p>
                 <p>&gt; Establishing connection...</p>
-                <p className="text-green-300">&gt; System ready.</p>
+                <p className="text-green-300">
+                    &gt; System ready.
+                </p>
             </div>
 
             {/* Top right system status */}
@@ -110,10 +128,12 @@ export default function LoadingScreen() {
                 <div className="relative mb-5 flex h-36 w-36 items-center justify-center sm:h-48 sm:w-48">
 
                     <div className="absolute inset-0 rounded-full border border-green-500/30" />
+
                     <div className="absolute inset-3 rounded-full border border-green-400/50" />
 
                     <div className="absolute inset-6 animate-spin rounded-full border-2 border-transparent border-t-green-400 border-r-green-400/50" />
 
+                    {/* Lock icon */}
                     <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-green-400 bg-green-400/10 shadow-[0_0_30px_rgba(0,255,100,0.35)] sm:h-20 sm:w-20">
 
                         <svg
@@ -151,6 +171,7 @@ export default function LoadingScreen() {
                     </span>
 
                 </div>
+
             </div>
         </div>
     );

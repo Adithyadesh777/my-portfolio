@@ -24,3 +24,535 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* =========================================
+   ACCESS GRANTED CINEMATIC TRANSITION
+========================================= */
+
+.access-screen {
+  isolation: isolate;
+  animation: accessScreenEnter 0.65s steps(5, end) both;
+}
+
+.access-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.16;
+  background: repeating-linear-gradient(to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 255, 100, 0.18) 3px,
+      transparent 4px);
+}
+
+.access-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: rgba(0, 255, 100, 0.08);
+  opacity: 0;
+  animation: accessFlash 3.5s steps(1, end) infinite;
+}
+
+/* Green smoky atmosphere */
+
+.access-smoke {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  pointer-events: none;
+  opacity: 0;
+  animation: smokeAppear 1.5s ease-out forwards,
+    smokeMove 7s ease-in-out infinite alternate;
+}
+
+.access-smoke-one {
+  width: 420px;
+  height: 200px;
+  top: 5%;
+  left: 10%;
+  background: rgba(0, 255, 100, 0.16);
+}
+
+.access-smoke-two {
+  width: 380px;
+  height: 220px;
+  top: 10%;
+  right: 5%;
+  background: rgba(0, 180, 90, 0.16);
+  animation-delay: 0.2s;
+}
+
+.access-smoke-three {
+  width: 500px;
+  height: 180px;
+  bottom: 12%;
+  left: 30%;
+  background: rgba(0, 255, 100, 0.09);
+  animation-delay: 0.4s;
+}
+
+/* Perspective floor grid */
+
+.access-grid {
+  position: absolute;
+  left: -30%;
+  bottom: -34%;
+  width: 160%;
+  height: 75%;
+  transform: perspective(350px) rotateX(62deg);
+  transform-origin: center top;
+
+  background-image:
+    linear-gradient(rgba(0, 255, 100, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 100, 0.22) 1px, transparent 1px);
+
+  background-size: 55px 35px;
+
+  mask-image: linear-gradient(to bottom,
+      transparent,
+      black 25%,
+      black 80%,
+      transparent);
+
+  opacity: 0;
+  animation: gridAppear 1.2s ease-out 0.2s forwards;
+}
+
+/* Outer screen frame */
+
+.access-outer-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(0, 255, 110, 0.45);
+  box-shadow:
+    inset 0 0 20px rgba(0, 255, 100, 0.05),
+    0 0 12px rgba(0, 255, 100, 0.08);
+}
+
+.access-outer-frame::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 43%;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(0, 255, 100, 0.25),
+      transparent);
+}
+
+.access-corner {
+  position: absolute;
+  width: 32px;
+  height: 20px;
+  border-color: #00ff75;
+  border-style: solid;
+}
+
+.access-corner-tl {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.access-corner-tr {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+
+.access-corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+}
+
+.access-corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Central panel */
+
+.access-content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.access-panel {
+  position: relative;
+  width: min(390px, 90vw);
+  padding: 15px 20px 12px;
+  text-align: center;
+
+  border: 1px solid rgba(0, 255, 110, 0.8);
+
+  background: rgba(0, 12, 7, 0.82);
+
+  box-shadow:
+    0 0 12px rgba(0, 255, 100, 0.25),
+    inset 0 0 20px rgba(0, 255, 100, 0.08);
+
+  clip-path: polygon(5% 0,
+      95% 0,
+      100% 20%,
+      100% 80%,
+      95% 100%,
+      5% 100%,
+      0 80%,
+      0 20%);
+
+  opacity: 0;
+  transform: scale(1.2);
+  animation: panelReveal 0.5s steps(4, end) 0.25s forwards;
+}
+
+.access-panel::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(0, 255, 100, 0.25);
+  pointer-events: none;
+}
+
+/* Glitch heading */
+
+.access-glitch {
+  position: relative;
+  color: #49ff9a;
+  font-family: monospace;
+  font-size: clamp(19px, 4vw, 27px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 6px #00ff66,
+    0 0 18px rgba(0, 255, 100, 0.8);
+
+  animation: glitchShake 3.5s steps(1, end) infinite;
+}
+
+.access-glitch::before,
+.access-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.access-glitch::before {
+  color: #00ffcc;
+  text-shadow: -2px 0 #00ffcc;
+  animation: glitchTop 2.5s steps(2, end) infinite;
+}
+
+.access-glitch::after {
+  color: #aaff00;
+  text-shadow: 2px 0 #aaff00;
+  animation: glitchBottom 2s steps(2, end) infinite;
+}
+
+/* Welcome message */
+
+.access-welcome {
+  position: relative;
+  z-index: 2;
+  margin-top: 5px;
+  color: rgba(120, 255, 170, 0.9);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #00ff66;
+}
+
+/* Decorative panel lines */
+
+.access-panel-line {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  background: #00ff75;
+  box-shadow: 0 0 8px #00ff75;
+}
+
+.access-line-left {
+  left: 12px;
+}
+
+.access-line-right {
+  right: 12px;
+}
+
+/* Bottom status */
+
+.access-bottom-status {
+  position: absolute;
+  z-index: 4;
+  bottom: 28px;
+  left: 30px;
+  right: 30px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  color: rgba(0, 255, 100, 0.45);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* Digital interference */
+
+.access-interference {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(transparent 40%,
+      rgba(0, 255, 100, 0.15) 50%,
+      transparent 60%);
+  animation: interference 3.5s steps(1, end) infinite;
+}
+
+/* Animations */
+
+@keyframes accessScreenEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-5px);
+    filter: brightness(3);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateX(4px);
+    filter: brightness(2);
+  }
+
+  60% {
+    transform: translateX(-2px);
+    filter: brightness(1.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes panelReveal {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes glitchTop {
+
+  0%,
+  85%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+  }
+
+  87% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(-4px, -2px);
+  }
+
+  90% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translate(4px, 1px);
+  }
+
+  93% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate(-2px, 0);
+  }
+}
+
+@keyframes glitchBottom {
+
+  0%,
+  78%,
+  100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0);
+  }
+
+  80% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(4px, 1px);
+  }
+
+  83% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(-3px, -1px);
+  }
+
+  86% {
+    clip-path: inset(0 0 80% 0);
+    transform: translate(2px, 0);
+  }
+}
+
+@keyframes glitchShake {
+
+  0%,
+  85%,
+  100% {
+    transform: translate(0);
+  }
+
+  87% {
+    transform: translate(-2px, 1px);
+  }
+
+  89% {
+    transform: translate(2px, -1px);
+  }
+
+  91% {
+    transform: translate(-1px, 0);
+  }
+}
+
+@keyframes accessFlash {
+
+  0%,
+  25%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+
+  26%,
+  27% {
+    opacity: 0.7;
+  }
+
+  61% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes interference {
+
+  0%,
+  20%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  21% {
+    opacity: 1;
+    transform: translateY(10%);
+  }
+
+  22% {
+    opacity: 0;
+  }
+
+  56% {
+    opacity: 0.8;
+    transform: translateY(30%);
+  }
+
+  57% {
+    opacity: 0;
+  }
+}
+
+@keyframes smokeAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes smokeMove {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(35px, -15px) scale(1.15);
+  }
+}
+
+@keyframes gridAppear {
+  to {
+    opacity: 0.8;
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 640px) {
+  .access-bottom-status {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .access-panel {
+    padding: 14px 12px;
+  }
+
+  .access-glitch {
+    letter-spacing: 2px;
+  }
+
+  .access-grid {
+    bottom: -25%;
+    height: 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .access-screen,
+  .access-panel,
+  .access-glitch,
+  .access-glitch::before,
+  .access-glitch::after,
+  .access-interference,
+  .access-smoke,
+  .access-grid {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
