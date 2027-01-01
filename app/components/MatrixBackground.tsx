@@ -3,7 +3,13 @@
 
 import { useEffect, useRef } from "react";
 
-export default function MatrixBackground() {
+interface MatrixBackgroundProps {
+    variant?: "loading" | "hero";
+}
+
+export default function MatrixBackground({
+    variant = "hero",
+}: MatrixBackgroundProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
@@ -26,20 +32,15 @@ export default function MatrixBackground() {
                 2
             );
 
-            width = window.innerWidth;
-            height = window.innerHeight;
+            width = canvas.clientWidth;
+            height = canvas.clientHeight;
 
-            fontSize = width < 640 ? 12 : 16;
+            fontSize = window.innerWidth < 640 ? 12 : 16;
 
             canvas.width = Math.floor(width * pixelRatio);
             canvas.height = Math.floor(height * pixelRatio);
 
-            canvas.style.width = `${width}px`;
-            canvas.style.height = `${height}px`;
-
-            ctx.setTransform(
-                pixelRatio, 0, 0, pixelRatio, 0, 0
-            );
+            ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
             const columns = Math.ceil(width / fontSize);
 
@@ -50,13 +51,9 @@ export default function MatrixBackground() {
         };
 
         const draw = () => {
-            // Fade old Matrix characters without painting black
-            ctx.globalCompositeOperation = "destination-out";
-            ctx.fillStyle = "rgba(0, 0, 0, 0.12)";
+            ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
             ctx.fillRect(0, 0, width, height);
 
-            // Draw new Matrix characters
-            ctx.globalCompositeOperation = "source-over";
             ctx.fillStyle = "#00ff66";
             ctx.font = `${fontSize}px monospace`;
 
@@ -83,10 +80,14 @@ export default function MatrixBackground() {
 
         const interval = window.setInterval(draw, 45);
 
+        const observer = new ResizeObserver(resizeCanvas);
+        observer.observe(canvas);
+
         window.addEventListener("resize", resizeCanvas);
 
         return () => {
             window.clearInterval(interval);
+            observer.disconnect();
             window.removeEventListener("resize", resizeCanvas);
         };
     }, []);
@@ -94,7 +95,12 @@ export default function MatrixBackground() {
     return (
         <canvas
             ref={canvasRef}
-            className="fixed inset-0 z-[2] h-full w-full pointer-events-none"
+            aria-hidden="true"
+            className={
+                variant === "loading"
+                    ? "absolute inset-0 z-[1] h-full w-full pointer-events-none opacity-[0.22]"
+                    : "hero-matrix-background"
+            }
         />
     );
 }

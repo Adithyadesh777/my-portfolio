@@ -1,229 +1,211 @@
 
 "use client";
 
+import MatrixBackground from "./MatrixBackground";
+import "./HeroSection.css";
+
+const socialLinks = [
+    {
+        label: "GitHub",
+        href: "https://github.com/Adithyadesh777",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.06-1.24-5.06-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.23-5.08 5.5.4.35.75 1.03.75 2.08v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+            </svg>
+        ),
+    },
+    {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.3H3.3V9.4Zm6.1 0H13v1.55h.05c.5-.94 1.72-1.93 3.54-1.93 3.78 0 4.48 2.48 4.48 5.7v5.98h-3.8v-5.3c0-1.27-.02-2.9-1.77-2.9-1.78 0-2.05 1.38-2.05 2.8v5.4H9.4V9.4Z" />
+            </svg>
+        ),
+    },
+    {
+        label: "Email",
+        href: "mailto:your-email@example.com",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m4 7 8 6 8-6" />
+            </svg>
+        ),
+    },
+];
+
 export default function HeroSection() {
     return (
-        <section
-            id="home"
-            className="relative z-10 flex min-h-screen flex-col bg-[#030806]/90 px-6 text-white sm:px-10 lg:px-20"
-        >
-            {/* Navigation */}
-            <nav className="mx-auto flex w-full max-w-7xl items-center justify-between border-b border-green-500/20 py-6">
+        <main className="cyber-hero" id="home">
 
-                <a
-                    href="#home"
-                    className="font-mono text-xl font-bold tracking-wider text-green-400"
-                >
-                    AD<span className="text-white">.DEV</span>
-                    <span className="ml-1 text-green-500">_</span>
-                </a>
+            {/* Matrix is restricted to this Hero Section */}
+            <MatrixBackground />
 
-                <div className="hidden items-center gap-8 font-mono text-xs tracking-wider text-gray-400 md:flex">
-                    <a href="#home" className="transition hover:text-green-400">
-                        HOME
-                    </a>
-                    <a href="#about" className="transition hover:text-green-400">
-                        ABOUT
-                    </a>
-                    <a href="#skills" className="transition hover:text-green-400">
-                        SKILLS
-                    </a>
-                    <a href="#projects" className="transition hover:text-green-400">
-                        PROJECTS
-                    </a>
-                    <a href="#contact" className="transition hover:text-green-400">
-                        CONTACT
-                    </a>
-                </div>
+            {/* Background atmosphere */}
+            <div className="cyber-hero-glow" />
+            <div className="cyber-hero-circuit" />
 
-                <a
-                    href="mailto:your-email@example.com"
-                    className="border border-green-500/50 px-4 py-2 font-mono text-xs text-green-400 transition hover:bg-green-500 hover:text-black"
-                >
-                    LET'S CONNECT
-                </a>
+            <div className="cyber-hero-frame">
 
-            </nav>
+                {/* Navigation */}
+                <header className="cyber-nav">
 
-            {/* Hero content */}
-            <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 py-16 lg:grid-cols-2 lg:gap-20">
-
-                {/* Left content */}
-                <div className="order-2 lg:order-1">
-
-                    {/* Availability / status */}
-                    <div className="mb-8 inline-flex items-center gap-3 border border-green-500/30 bg-green-500/5 px-4 py-2">
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-green-400 shadow-[0_0_10px_#00ff66]" />
-
-                        <span className="font-mono text-[10px] tracking-[0.18em] text-green-400 sm:text-xs">
-                            CYBERSECURITY JOURNEY // ACTIVE
+                    <a href="#home" className="cyber-brand">
+                        <span className="cyber-brand-shield">
+                            <svg viewBox="0 0 40 44" fill="none">
+                                <path
+                                    d="M20 2 36 9v12c0 10-6.5 16-16 21C10.5 37 4 31 4 21V9L20 2Z"
+                                    stroke="currentColor"
+                                    strokeWidth="2.5"
+                                />
+                                <path
+                                    d="m20 9 9 5-9 5-9-5 9-5Zm-7 9 7 4 7-4v8l-7 5-7-5v-8Z"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                />
+                            </svg>
                         </span>
-                    </div>
+                        <span>King</span>
+                    </a>
 
-                    <p className="mb-4 font-mono text-sm tracking-widest text-green-400">
-                        HELLO, I'M
-                    </p>
+                    <nav className="cyber-nav-links">
+                        <a className="active" href="#home">Home</a>
+                        <a href="#skills">Skills</a>
+                        <a href="#projects">Projects</a>
+                        <a href="#labs">Labs</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#contact">Contact</a>
+                    </nav>
 
-                    <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
-                        Adithya
-                        <span className="block text-green-400">
-                            Deshanjaya.
-                        </span>
-                    </h1>
+                    <a href="/cv.pdf" className="cyber-cv-button" download>
+                        Download CV
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M12 3v12m-5-5 5 5 5-5M5 19h14" />
+                        </svg>
+                    </a>
 
-                    <h2 className="mt-6 font-mono text-sm leading-relaxed text-gray-300 sm:text-base">
-                        Cybersecurity Student
-                        <span className="mx-2 text-green-500">|</span>
-                        Aspiring SOC Analyst
-                    </h2>
+                </header>
 
-                    <p className="mt-6 max-w-xl text-sm leading-7 text-gray-400 sm:text-base sm:leading-8">
-                        An Information Systems undergraduate passionate about
-                        cybersecurity, security monitoring and threat detection.
-                        I'm building practical skills through hands-on labs,
-                        security projects and continuous learning.
-                    </p>
+                {/* Hero content */}
+                <section className="cyber-hero-content">
 
-                    {/* Action buttons */}
-                    <div className="mt-9 flex flex-wrap gap-4">
+                    {/* Left introduction */}
+                    <div className="cyber-intro">
 
-                        <a
-                            href="#projects"
-                            className="border border-green-400 bg-green-500 px-6 py-3 font-mono text-xs font-bold tracking-wider text-black transition hover:bg-green-300"
-                        >
-                            EXPLORE MY WORK
-                            <span className="ml-3">→</span>
-                        </a>
+                        <div className="cyber-role-badge">
+                            <span />
+                            Aspiring SOC Analyst
+                        </div>
 
-                        <a
-                            href="#contact"
-                            className="border border-white/20 px-6 py-3 font-mono text-xs font-bold tracking-wider text-white transition hover:border-green-400 hover:text-green-400"
-                        >
-                            CONTACT ME
-                        </a>
+                        <h1>
+                            Cybersecurity Student
+                            <br />
+                            &amp; <span>Security Enthusiast</span>
+                        </h1>
+
+                        <p className="cyber-intro-description">
+                            Focused on Threat Detection, Incident Investigation
+                            <br className="desktop-break" />
+                            and Building a Safer Digital World.
+                        </p>
+
+                        <div className="cyber-socials">
+                            {socialLinks.map((item) => (
+                                <a
+                                    key={item.label}
+                                    href={item.href}
+                                    target={item.label === "Email" ? undefined : "_blank"}
+                                    rel={item.label === "Email" ? undefined : "noopener noreferrer"}
+                                    aria-label={item.label}
+                                    title={item.label}
+                                >
+                                    {item.icon}
+                                </a>
+                            ))}
+                        </div>
 
                     </div>
 
-                    {/* Social links - update URLs later */}
-                    <div className="mt-12 flex items-center gap-6 border-t border-white/10 pt-6">
+                    {/* Center profile placeholder */}
+                    <div className="cyber-portrait-area">
 
-                        <span className="font-mono text-[10px] tracking-widest text-gray-500">
-                            FIND ME ON
-                        </span>
+                        <div className="cyber-hud-ring cyber-hud-ring-one" />
+                        <div className="cyber-hud-ring cyber-hud-ring-two" />
+                        <div className="cyber-hud-ring cyber-hud-ring-three" />
 
-                        <a
-                            href="https://github.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-mono text-xs text-gray-400 transition hover:text-green-400"
-                        >
-                            GITHUB ↗
-                        </a>
+                        <div className="cyber-portrait-placeholder">
 
-                        <a
-                            href="https://linkedin.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-mono text-xs text-gray-400 transition hover:text-green-400"
-                        >
-                            LINKEDIN ↗
-                        </a>
+                            <div className="cyber-placeholder-content">
+                                <svg viewBox="0 0 80 80" fill="none">
+                                    <circle cx="40" cy="27" r="15" stroke="currentColor" strokeWidth="2" />
+                                    <path d="M13 70c2-17 12-25 27-25s25 8 27 25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                                </svg>
 
-                    </div>
-                </div>
-
-                {/* Right profile visual */}
-                <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
-
-                    <div className="relative w-full max-w-[390px]">
-
-                        {/* Decorative glow */}
-                        <div className="absolute inset-10 rounded-full bg-green-500/10 blur-[90px]" />
-
-                        {/* Photo frame */}
-                        <div className="relative aspect-[4/5] overflow-hidden border border-green-500/40 bg-[#07130d]">
-
-                            {/* Frame corners */}
-                            <div className="absolute left-0 top-0 z-20 h-8 w-8 border-l-2 border-t-2 border-green-400" />
-                            <div className="absolute right-0 top-0 z-20 h-8 w-8 border-r-2 border-t-2 border-green-400" />
-                            <div className="absolute bottom-0 left-0 z-20 h-8 w-8 border-b-2 border-l-2 border-green-400" />
-                            <div className="absolute bottom-0 right-0 z-20 h-8 w-8 border-b-2 border-r-2 border-green-400" />
-
-                            {/* Temporary photo placeholder */}
-                            <div className="absolute inset-0 flex flex-col items-center justify-center">
-
-                                <div className="flex h-32 w-32 items-center justify-center rounded-full border border-green-400/50 bg-green-500/10 shadow-[0_0_40px_rgba(0,255,100,0.12)] sm:h-40 sm:w-40">
-
-                                    <span className="font-mono text-5xl font-bold text-green-400 sm:text-6xl">
-                                        AD
-                                    </span>
-
-                                </div>
-
-                                <p className="mt-7 font-mono text-xs tracking-[0.25em] text-green-400/80">
-                                    PROFILE IMAGE
-                                </p>
-
-                                <p className="mt-2 font-mono text-[9px] tracking-widest text-gray-500">
-                                    PERSONAL IDENTITY // VERIFIED
-                                </p>
-
-                            </div>
-
-                            {/* Bottom image information */}
-                            <div className="absolute bottom-5 left-5 right-5 z-10 flex items-center justify-between border-t border-green-500/30 pt-4">
-
-                                <span className="font-mono text-[9px] text-green-400/70">
-                                    USER_PROFILE_001
-                                </span>
-
-                                <span className="font-mono text-[9px] text-green-400">
-                                    ONLINE
-                                </span>
-
+                                <span>YOUR PHOTO</span>
+                                <small>PROFILE IMAGE PLACEHOLDER</small>
                             </div>
 
                         </div>
 
-                        {/* Floating technical label */}
-                        <div className="absolute -bottom-5 -left-5 border border-green-500/40 bg-[#061009] px-4 py-3 shadow-xl sm:-left-10">
+                    </div>
 
-                            <p className="font-mono text-[9px] tracking-widest text-gray-500">
-                                CURRENT FOCUS
-                            </p>
+                    {/* Right terminal */}
+                    <div className="cyber-terminal">
 
-                            <p className="mt-1 font-mono text-xs text-green-400">
-                                SOC & BLUE TEAM
-                            </p>
+                        <div className="cyber-terminal-header">
+
+                            <div className="cyber-terminal-dots">
+                                <span />
+                                <span />
+                                <span />
+                            </div>
+
+                            <span className="cyber-terminal-close">×</span>
 
                         </div>
 
-                        <div className="absolute -right-3 top-8 border border-green-500/30 bg-[#061009] px-3 py-2 sm:-right-6">
+                        <div className="cyber-terminal-body">
 
-                            <span className="font-mono text-[9px] tracking-wider text-green-400">
-                                [ SYSTEM_ACTIVE ]
-                            </span>
+                            <p>
+                                <span>/home/king$</span> whoami
+                            </p>
+
+                            <p className="terminal-output">King</p>
+
+                            <p>
+                                <span>/home/king$</span> cat mission.txt
+                            </p>
+
+                            <br />
+
+                            <p className="terminal-highlight">
+                                &gt; Learn. Analyze. Defend.
+                            </p>
+
+                            <p className="terminal-highlight">
+                                &gt; Become a SOC Analyst.
+                            </p>
+
+                            <br />
+
+                            <p className="terminal-prompt">
+                                &gt; <span className="terminal-cursor" />
+                            </p>
 
                         </div>
 
                     </div>
+
+                </section>
+
+                <div className="cyber-hero-bottom">
+                    <span />
+                    <span />
+                    <span />
                 </div>
 
             </div>
-
-            {/* Bottom scroll indicator */}
-            <div className="mx-auto flex w-full max-w-7xl items-center justify-between border-t border-white/10 py-5">
-
-                <span className="font-mono text-[9px] tracking-widest text-gray-600">
-                    © 2026 ADITHYA DESHANJAYA
-                </span>
-
-                <span className="font-mono text-[9px] tracking-widest text-green-500/70">
-                    SCROLL TO EXPLORE ↓
-                </span>
-
-            </div>
-
-        </section>
+        </main>
     );
 }
